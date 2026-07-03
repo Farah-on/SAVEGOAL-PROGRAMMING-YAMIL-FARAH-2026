@@ -1,0 +1,149 @@
+#INPUT
+
+GET product_price FROM user
+
+GET daily_savings_goal FROM user
+
+GET daily_expenses FROM user
+
+GET total_money_saved FROM user
+
+GET extra_spending FROM user
+
+GET days_passed FROM user
+
+GET bonus_saving FROM user
+
+GET notification_frequency FROM user
+
+GET savings_goal_theme FROM user
+
+
+#PROCESS
+
+remaining_money ← product_price - total_money_saved
+
+estimated_days ← remaining_money / daily_savings_goal
+
+estimated_months ← estimated_days / 30
+
+savings_progress ← (total_money_saved / product_price) * 100
+
+
+#EXTRA SPENDING
+
+IF user spends extra money THEN
+
+    remaining_money ← remaining_money + extra_spending
+
+    estimated_days ← remaining_money / daily_savings_goal
+
+    estimated_months ← estimated_days / 30
+
+ENDIF
+
+
+#BONUS SAVINGS
+
+IF user saves more money THEN
+
+    total_money_saved ← total_money_saved + bonus_saving
+
+    remaining_money ← product_price - total_money_saved
+
+    savings_progress ← (total_money_saved / product_price) * 100
+
+    estimated_days ← remaining_money / daily_savings_goal
+
+    estimated_months ← estimated_days / 30
+
+ENDIF
+
+
+#NOTIFICATIONS AND REMINDERS
+
+IF estimated_days > 0 THEN
+
+    DISPLAY "Keep saving! You are getting closer to your goal."
+
+ENDIF
+
+
+#GOAL MANAGEMENT
+
+IF user changes product_price THEN
+
+    UPDATE remaining_money
+
+    UPDATE estimated_days
+
+    UPDATE estimated_months
+
+ENDIF
+
+
+#CUSTOMIZATION OPTIONS
+
+user_preferences ← notification_frequency
+
+user_preferences ← savings_goal_theme
+
+STORE user_preferences
+
+
+#MOTIVATION FEATURES
+
+IF savings_progress >= 25 THEN
+
+    DISPLAY "25% of your goal completed!"
+
+ENDIF
+
+IF savings_progress >= 50 THEN
+
+    DISPLAY "Halfway to your goal!"
+
+ENDIF
+
+
+#SAVING RECOMMENDATIONS
+
+IF estimated_days > 180 THEN
+
+    recommended_saving ← remaining_money / 90
+
+    DISPLAY recommended_saving
+
+ENDIF
+
+
+#MULTIPLE SAVINGS GOALS
+
+IF user wants a new goal THEN
+
+    CREATE new_goal
+
+    STORE new_goal
+
+ENDIF
+
+DISPLAY goal_list
+
+
+#OUTPUT
+
+DISPLAY total_money_saved
+
+DISPLAY remaining_money
+
+DISPLAY estimated_days
+
+DISPLAY estimated_months
+
+DISPLAY savings_progress
+
+DISPLAY days_passed
+
+DISPLAY extra_spending
+
+DISPLAY bonus_saving
