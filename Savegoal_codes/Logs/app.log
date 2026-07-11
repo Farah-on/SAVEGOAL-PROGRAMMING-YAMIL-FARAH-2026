@@ -1,0 +1,6 @@
+2026-07-10 12:27:48 - [INFO] User input received — product_price=1000.0, daily_savings_goal=20.0, total_money_saved=100.0
+2026-07-10 12:27:48 - [INFO] Initial calculation done — remaining_money=900.0, estimated_days=45.00, savings_progress=10.00%
+2026-07-10 12:27:48 - [WARNING] Daily expenses (50.0) exceed daily savings goal (20.0) — goal may not be realistic
+2026-07-10 12:27:52 - [INFO] Reminder notification shown to user
+2026-07-10 12:27:54 - [INFO] User preferences saved — theme='Iphone', frequency='3'
+2026-07-10 12:27:56 - [INFO] Session finished — output displayed to user
